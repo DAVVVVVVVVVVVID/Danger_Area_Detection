@@ -1,0 +1,41 @@
+# Ground Estimation Toolkit Default Configuration
+
+# Input/Output paths
+paths:
+  data_dir: "./data"
+  output_dir: "./output"
+  depth_output: "depth"
+  detection_output: "detection"
+  ground_output: "ground"
+  distance_output: "distance"
+  enclosed_output: "enclosed"
+
+# Processing parameters
+processing:
+  threshold_distance: 1.0  # Distance threshold in meters
+  threshold_angle: 4       # Angle threshold in degrees
+  
+# Model paths
+models:
+  depth_pro_model: "depth_pro.pt"
+  yolo_model: "yolov8x-seg.pt"
+  sam_model: "sam_vit_h_4b8939.pth"
+
+# Object detection settings
+detection:
+  target_objects:
+    - "A_Barricade_Red"
+    - "mobile-crane"
+  confidence_threshold: 0.5
+
+# Ground plane detection
+ground_detection:
+  ransac_threshold: 0.02
+  max_iterations: 1000
+  min_inliers: 1000
+
+# Visualization settings
+visualization:
+  save_intermediate_results: true
+  point_cloud_color_mode: "rgb"
+  marker_size: 3
